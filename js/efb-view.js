@@ -4,6 +4,7 @@ if (!layout) throw new Error("EFB requires VelocityLayout");
 const $ = s => document.querySelector(s);
 const body = document.body;
 body.dataset.efb = "";
+document.documentElement.dataset.efbRoot = "";
 document.title = "Velocity XL | EFB";
 const menus = [
   {key:"TO",title:"Takeoff",modules:[]},
@@ -107,13 +108,14 @@ function choose(index){
   const menu=menus[index];
   if(menu.modules.length){const module=lastModule.get(index)||menu.modules[0][0];layout.activate(...module.split(":"));}
   else renderHeader();
-  window.scrollTo({top:0,behavior:"instant"});
+  $(".shell").scrollTop=0;
 }
 document.addEventListener("velocity:navigate",e=>{
   const module=e.detail.area+":"+e.detail.module;
   const index=menus.findIndex(menu=>menu.modules.some(([id])=>id===module));
   if(index>=0){selected=index;lastModule.set(index,module);}
   renderHeader();
+  $(".shell").scrollTop=0;
 });
 document.addEventListener("keydown",e=>{
   // Do not intercept browser F-keys unless explicitly modified.
@@ -125,3 +127,24 @@ for(const [selector,attrs] of [["#essentialMission",["data-status"]],["#wbStatus
   const node=$(selector);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true,attributes:attrs.length>0,...(attrs.length?{attributeFilter:attrs}:{})});
 }
 choose(1);
+
+// Keep the app frame aligned with browser chrome and the software keyboard.
+const visual=window.visualViewport;
+const editable=el=>el instanceof HTMLElement && el.matches("input:not([type=button]):not([type=range]):not([type=checkbox]):not([type=radio]):not([readonly]),textarea:not([readonly]),[contenteditable=true]");
+let baseline=visual?.height||innerHeight;
+function syncMobileViewport(){
+ const height=visual?.height||innerHeight;
+ if(!editable(document.activeElement))baseline=height;
+ body.style.setProperty("--efb-height",Math.round(height)+"px");
+ const keyboard=editable(document.activeElement)&&baseline-height>120;
+ body.dataset.efbKeyboard=String(keyboard);
+ if(keyboard)requestAnimationFrame(()=>document.activeElement?.scrollIntoView({block:"nearest",inline:"nearest"}));
+}
+visual?.addEventListener("resize",syncMobileViewport);
+window.addEventListener("resize",syncMobileViewport);
+document.addEventListener("focusin",syncMobileViewport);
+document.addEventListener("focusout",()=>requestAnimationFrame(syncMobileViewport));
+for(const name of ["gesturestart","gesturechange","gestureend"])document.addEventListener(name,e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+for(const name of ["touchstart","touchmove"])document.addEventListener(name,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false});
+document.addEventListener("dblclick",e=>{if(!editable(e.target)&&e.cancelable)e.preventDefault();},{passive:false});
+syncMobileViewport();
