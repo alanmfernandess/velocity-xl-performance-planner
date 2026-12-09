@@ -1,0 +1,36 @@
+/* EFB presentation only. The original planner is unchanged unless ?view=efb. */
+body[data-efb] { --bg:#f3f3f3; --panel:#fff; --panel-soft:#f1f1f1; --line:#dedede; --text:#181818; --muted:#626262; --card-radius:22px; --control-radius:14px; background:var(--bg); }
+body[data-efb] .topbar { background:#f3f3f3; }
+body[data-efb] :is(.area-nav,.mobile-area-nav,.foco-route-identity,.app-area>.area-heading,.foco-tool-dock) { display:none!important; }
+body[data-efb] .shell { max-width:850px; padding-bottom:calc(105px + env(safe-area-inset-bottom)); }
+body[data-efb] .app-module { max-width:none!important; }
+body[data-efb] :is(.ui-card,.panel,.tool-view) { border-radius:var(--card-radius); box-shadow:none; }
+body[data-efb] :is(.ui-button,.primary-button,.module-link,.ui-field,input,select) { border-radius:var(--control-radius); }
+body[data-efb] .efb-route { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 18px; border:1px solid var(--line); border-radius:20px; background:white; margin:0 0 12px; }
+body[data-efb] .efb-route small { display:block; color:var(--muted); font-size:11px; letter-spacing:.06em; }
+body[data-efb] .efb-route strong { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+body[data-efb] .efb-route button { min-height:44px; padding:8px 14px; background:#222; color:#fff; border:0; border-radius:13px; font-weight:600; }
+body[data-efb] .efb-section { background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px; margin:0 0 12px; }
+body[data-efb] .efb-heading { font-size:20px; letter-spacing:-.03em; margin:0 0 12px; }
+body[data-efb] .efb-subnav { display:flex; gap:8px; flex-wrap:wrap; }
+body[data-efb] .efb-subnav button { background:#efefef; color:#333; border:0; min-height:44px; padding:8px 12px; border-radius:12px; font-weight:600; }
+body[data-efb] .efb-subnav button[aria-current=page] { background:#222;color:#fff; }
+body[data-efb] .efb-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+body[data-efb] .efb-fields label { display:grid; gap:5px; min-width:0; background:#f3f3f3; padding:10px; border-radius:14px; font-size:11px; color:#555; }
+body[data-efb] .efb-fields input,body[data-efb] .efb-fields select { width:100%;min-width:0;border:0;background:transparent;padding:4px;min-height:36px;color:#191919;font-size:16px; }
+body[data-efb] .efb-unavailable { margin:18px 0 0; border-top:1px solid #ddd; padding-top:14px; }
+body[data-efb] .efb-unavailable strong { display:block;font-size:17px; }
+body[data-efb] .efb-unavailable p { font-size:13px;color:#555;margin:7px 0; }
+body[data-efb] .efb-dock { position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,850px);z-index:20; padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#f3f3f3; border-top:1px solid #ddd; }
+body[data-efb] .efb-keys { display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px; }
+body[data-efb] .efb-keys button { min-height:54px;border:1px solid #ddd;border-radius:14px;background:#fff;color:#333;padding:5px 0;font-weight:650;font-size:13px; }
+body[data-efb] .efb-keys small { display:block;font-size:10px;font-weight:500;margin-bottom:3px; }
+body[data-efb] .efb-keys button[aria-current=page] { background:#222;color:#fff;border-color:#222; }
+body[data-efb] .efb-keys button[data-alert=true] span { animation:efb-blink 1.4s step-end infinite; text-decoration:underline; }
+body[data-efb] .efb-status { margin:0 0 7px; min-height:16px; color:#444; font-size:11px; font-weight:600; }
+body[data-efb][data-efb-runway=true] :is(#plannerContent,.no-plan-state) { display:none!important; }
+body[data-efb].foco-import :is(.efb-route,.efb-section),body[data-efb][data-foco-page=preferences] :is(.efb-route,.efb-section) { display:none!important; }
+body[data-efb] :is(.efb-route,.efb-section,.efb-dock) button:focus-visible { outline:2px solid #555;outline-offset:2px; }
+@keyframes efb-blink { 50% { opacity:.25; } }
+@media (max-width:480px) { body[data-efb] .efb-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } body[data-efb] .efb-section { padding:14px; } body[data-efb] .efb-route { padding:12px; } body[data-efb] .efb-keys button { border-radius:12px; } }
+@media (prefers-reduced-motion:reduce) { body[data-efb] .efb-keys button[data-alert=true] span { animation:none; } }
