@@ -401,5 +401,14 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <script src="./js/layout.js?v=20261027-02"></script>
     <script type="module" src="./js/app.js?v=20261027-01"></script>
+    <script type="module">
+      if (new URLSearchParams(location.search).get("view") === "efb") {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = "./efb.css";
+        document.head.append(stylesheet);
+        import("./js/efb-view.js");
+      }
+    </script>
   </body>
 </html>
