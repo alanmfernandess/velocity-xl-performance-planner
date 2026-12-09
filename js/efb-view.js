@@ -18,7 +18,7 @@ const lastModule = new Map();
 const runwayData = {TO:{},LDG:{}};
 const route = document.createElement("section");
 route.className = "efb-route";
-route.innerHTML = '<div><small>FLIGHT PLAN</small><strong id="efbRouteText">— → —</strong></div><button type="button" data-open-import>↓ UPLINK</button>';
+route.innerHTML = '<div><small>FLIGHT PLAN</small><strong id="efbRouteText">— → —</strong><small id="efbMissionState"></small></div><button type="button" data-open-import>↓ UPLINK</button>';
 const heading = document.createElement("section");
 heading.className = "efb-section";
 heading.innerHTML = '<h1 class="efb-heading"></h1><div class="efb-subnav"></div><div class="efb-runway" hidden></div>';
@@ -79,6 +79,8 @@ function refreshStatus() {
   if(status.textContent!==message)status.textContent=message;
   const value=$("#routeTitle")?.textContent?.trim()||"— → —";
   if($("#efbRouteText").textContent!==value)$("#efbRouteText").textContent=value;
+  const missionText=hasPlan?($("#essentialStatus")?.textContent?.trim()||""):"";
+  if($("#efbMissionState").textContent!==missionText)$("#efbMissionState").textContent=missionText;
 }
 function renderHeader(){
   const menu=menus[selected];
@@ -119,7 +121,7 @@ document.addEventListener("keydown",e=>{
 });
 const observer=new MutationObserver(refreshStatus);
 observer.observe(body,{attributes:true,attributeFilter:["data-has-plan"]});
-for(const [selector,attrs] of [["#essentialMission",["data-status"]],["#wbStatus",["class"]],["#routeTitle",[]]]){
+for(const [selector,attrs] of [["#essentialMission",["data-status"]],["#wbStatus",["class"]],["#routeTitle",[]],["#essentialStatus",[]]]){
   const node=$(selector);if(node)observer.observe(node,{childList:true,subtree:true,characterData:true,attributes:attrs.length>0,...(attrs.length?{attributeFilter:attrs}:{})});
 }
 choose(1);
