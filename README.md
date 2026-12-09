@@ -79,3 +79,7 @@ O manual documenta os limites do motor e procedimentos gerais; os coeficientes d
 ## Licença
 
 MIT
+
+## EFB experimental — RoundSquare
+
+Nesta branch, a visualização EFB é opcional: execute `npm run serve` e abra `http://localhost:4173/?view=efb`. A URL sem o parâmetro mantém o Planner original. Os seis menus são F1 TO, F2 CRZ, F3 LDG, F4 W&B, F5 LOG e F6 PERF. Os módulos existentes continuam usando o estado e o motor do Planner; os campos manuais de F1/F3 são apenas preparação de interface, mantidos durante a sessão, sem cálculo de distância, margem ou obstáculos. As notificações piscantes monocromáticas refletem restrições disponíveis no motor ou entradas manuais inválidas; não significam que a pista ou missão foi validada. A interface é para simulação. O mapa completo de módulos está em `js/efb-view.js`.
